@@ -1,16 +1,31 @@
 # conventional-commits
 
-A [Claude Code](https://claude.com/claude-code) skill that writes and reviews
-Git commit messages in [Conventional Commits
-1.0.0](https://www.conventionalcommits.org/en/v1.0.0/), shaped by the history
-of the repository you are standing in.
+Commit messages in [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/), shaped by the history of your repository. A skill for [Claude Code](https://claude.com/claude-code).
 
-Most commit helpers know the spec. This one reads `git log` first, because two
-repositories rarely agree: which scopes they use, whether they carry trailers,
-and whether every commit is written in English and German. Then it reads the
-diff and checks what you tell it against it. A message that claims a breaking
-change the diff does not contain, or a dependency bump that is not staged, gets
-corrected instead of polished.
+## Why
+
+Most commit helpers know the spec. But two repositories rarely agree: which scopes they use, whether they carry trailers, and whether every commit is written in English and German. So this skill reads `git log` first.
+
+Then it reads the diff and checks what you tell it. A message that claims something the diff doesn't hold gets corrected instead of polished.
+
+## An example
+
+The message someone wrote:
+
+```text
+updated config stuff. BREAKING: API_TOKEN is now required, also bumped a couple of deps
+```
+
+What the skill made of it:
+
+```text
+feat(config): read the timeout from TIMEOUT_SECONDS
+
+Accept TIMEOUT_SECONDS and fall back to TIMEOUT, then to 30, so existing
+setups that only set TIMEOUT keep working unchanged.
+```
+
+The token was already required by an older commit, no dependency was staged, and the real change wasn't mentioned at all. The skill says so next to its rewrite. This is one of the cases in [evals/](evals), and the message is its real answer.
 
 ## What it does
 
