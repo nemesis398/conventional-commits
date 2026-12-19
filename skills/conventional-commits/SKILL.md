@@ -74,6 +74,13 @@ version if anything parses your history. Say plainly what the diff does and does
 not contain, then write the message for the real change. This check is worth
 more than every formatting rule below.
 
+**Commit only what is yours.** Other sessions may share the checkout and its
+index. When the index holds files you did not stage, commit by path:
+`git commit -- PATH`. That takes the whole file and ignores what you staged of
+it. So when a file also holds someone else's edits, stage only your hunks with
+`git apply --cached`, check `git diff --cached`, and commit without a path.
+Read path lists with `-z`, because git quotes names with non-ASCII characters.
+
 ## Spec format
 
 ```text

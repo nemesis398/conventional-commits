@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
   "name": "conventional-commits",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Commit messages in Conventional Commits 1.0.0, shaped by the repository's own history: types, scopes, trailers, and an English and German bilingual layout where the history uses one.",
   "author": {
     "name": "nemesis398",
